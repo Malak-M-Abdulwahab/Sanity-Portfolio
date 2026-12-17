@@ -1,7 +1,7 @@
-import { SanityClient } from '@sanity/client'
+import sanityClient from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
 
-export const client = new SanityClient({
+export const client = sanityClient({
     projectId: process.env.REACT_APP_SANITY_PROJECT_ID,
     dataset: 'production',
     apiVersion: '2022-02-01',
@@ -9,6 +9,6 @@ export const client = new SanityClient({
     token: process.env.REACT_APP_SANITY_TOKEN,
 })
 
-const builder = imageUrlBuilder(client)
+export const builder = imageUrlBuilder(client)
 
 export const urlFor = (source) => builder.image(source)
